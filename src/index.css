@@ -1,0 +1,195 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/archivo";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-system, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Manrope Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: #f4f2ec;
+  --color-paper-2: #ece9e0;
+  --color-ink: #14181d;
+  --color-graphite: #232a31;
+  --color-navy: #0d1a24;
+  --color-navy-2: #152634;
+  --color-steel: #2f6483;
+  --color-steel-2: #7fb5d4;
+  --color-concrete: #8a8d90;
+  --color-line: #d8d4c8;
+  --color-line-dark: #2b3e4f;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { @apply bg-paper text-ink font-sans antialiased overflow-x-hidden; }
+::selection { background: #2f6483; color: #fff; }
+:focus-visible { outline: 2px solid #2f6483; outline-offset: 3px; }
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(20,24,29,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,24,29,.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(rgba(216,230,240,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216,230,240,.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(20,24,29,.22);
+  color: transparent;
+}
+.text-stroke-light {
+  -webkit-text-stroke: 1px rgba(244,242,236,.28);
+  color: transparent;
+}
+.img-corners::before, .img-corners::after,
+.img-corners > .corner-b::before, .img-corners > .corner-b::after {
+  content: ""; position: absolute; width: 22px; height: 22px; border-color: #2f6483; border-style: solid; z-index: 3;
+}
+.img-corners::before { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+.img-corners::after { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+.img-corners > .corner-b::before { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+.img-corners > .corner-b::after { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 36s linear infinite; }
+@keyframes dashmove { to { stroke-dashoffset: -240; } }
+.wire-anim { stroke-dasharray: 7 5; animation: dashmove 8s linear infinite; }
+@keyframes scrollcue { 0%,100% { transform: translateY(0); opacity:1;} 50% { transform: translateY(8px); opacity:.45;} }
+.animate-scrollcue { animation: scrollcue 2.2s ease-in-out infinite; }
+
+input, textarea, select { @apply w-full bg-transparent border-b border-line py-3 text-[15px] text-ink placeholder:text-concrete/70 outline-none transition-colors focus:border-steel; }
+.dark-field input, .dark-field textarea { @apply text-paper border-line-dark focus:border-steel-2 placeholder:text-paper/40; }
+label { @apply font-mono text-[11px] uppercase tracking-[0.18em] text-concrete; }
+
+
+/* Animated gradient text (hero rotating role) */
+.gradient-text {
+  background: linear-gradient(90deg, #2f6483, #7fb5d4, #2f6483, #14181d, #2f6483);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-slide 6s linear infinite;
+}
+@keyframes gradient-slide { to { background-position: 300% 0; } }
+
+/* Light sweep across images on hover */
+.shine {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%);
+  background-size: 250% 100%; background-position: 120% 0;
+  transition: background-position .9s ease;
+}
+.group:hover .shine { background-position: -120% 0; }
+
+/* Soft lift for cards */
+.card-lift { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+.card-lift:hover { transform: translateY(-6px); box-shadow: 0 22px 44px -18px rgba(13,26,36,.35); }
+
+/* Pulsing availability dot */
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 9999px;
+  border: 1px solid rgba(5,150,105,.6); animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* Slim styled scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #ece9e0; }
+::-webkit-scrollbar-thumb { background: #2f6483; border-radius: 6px; border: 2px solid #ece9e0; }
+::-webkit-scrollbar-thumb:hover { background: #14181d; }
+
+
+
+/* --- Floating civil engineering elements ---
+
+   Subtle truss structure floating in hero background
+*/
+.truss-float {
+  position: absolute;
+  opacity: 0.4;
+  pointer-events: none;
+  animation: truss-drift 20s ease-in-out infinite;
+}
+@keyframes truss-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(30px, -20px) rotate(2deg); }
+  66% { translate(-20px, 15px) rotate(-1deg); }
+}
+
+/* Drifting rebar/cage outlines */
+.rebar-float {
+  position: absolute;
+  opacity: 0.3;
+  pointer-events: none;
+  animation: rebar-drift 18s ease-in-out infinite;
+}
+@keyframes rebar-drift {
+  0%, 100% { transform: translateX(-100%) translateY(0) rotate(0deg); }
+  50% { transform: translateX(110%) translateY(20px) rotate(180deg); }
+}
+
+/* Floating beam cross-section icons */
+.beam-float {
+  position: absolute;
+  opacity: 0.35;
+  pointer-events: none;
+  animation: beam-float 22s ease-in-out infinite;
+}
+@keyframes beam-float {
+  0%, 100% { transform: translateX(-120%) translateY(50%) scale(0.8); }
+  50% { transform: translateX(0%) translateY(0%) scale(1); }
+}
+
+/* Light structural detail lines drifting */
+.detail-line {
+  position: absolute;
+  opacity: 0.2;
+  pointer-events: none;
+  animation: line-drift 25s linear infinite;
+}
+@keyframes line-drift {
+  0% { transform: translateX(-100%) translateY(-50%); }
+  100% { transform: translateX(100%) translateY(150%); }
+}
+
+/* Add a faint structural grid pattern that moves slowly */
+.grid-flow {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><path d='M60 0L0 0L0 60L60 60' stroke='rgba(47,100,147,.15)' fill='none'/><path d='M0 0L60 0L60 60' stroke='rgba(47,100,147,.1)' fill='none'/></svg>");
+  background-size: 30px 30px;
+  animation: grid-shift 30s linear infinite;
+  pointer-events: none;
+}
+@keyframes grid-shift {
+  0% { background-position: 0 0; }
+  100% { background-position: -30px -30px; }
+}
+
+/* Subtle sway for hero portrait */
+.portrait-sway {
+  animation: sway 6s ease-in-out infinite;
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .truss-float, .rebar-float, .beam-float, .detail-line, .grid-flow, .portrait-sway {
+    display: none !important;
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .wire-anim, .animate-scrollcue, .gradient-text, .pulse-dot::after { animation: none !important; }
+}
