@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Download } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Download, Building2, Box, Cpu, Layers } from 'lucide-react'
 import { resumeHref, siteConfig } from '../data/site'
 import { Counter, EASE, Magnetic, SmartImg } from '../components/ui'
 
@@ -9,6 +9,13 @@ const labelPos: Record<string, string> = {
   'top-right': 'right-[4%] top-[22%]',
   'mid-left': 'left-[6%] top-[52%]',
   'bottom-right': 'bottom-[20%] right-[5%]',
+}
+
+const floatingIcon: Record<string, any> = {
+  'Structural Design': Building2,
+  'BIM Modeling': Box,
+  'Revit': Cpu,
+  'Digital Construction': Layers,
 }
 
 const stats = [
@@ -76,23 +83,29 @@ export default function HeroSection() {
         </g>
       </svg>
 
-      {h.floatingLabels.map((l, i) => (
+      {h.floatingLabels.map((l, i) => {
+        const Icon = floatingIcon[l.label] ?? Box
+        return (
         <motion.span
           key={l.label}
-          initial={reduce ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reduce ? false : { opacity: 0, y: 14, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.7 + i * 0.12, duration: 0.55, ease: EASE }}
           className={`absolute z-20 hidden md:block ${labelPos[l.position] ?? ''}`}
         >
           <motion.span
-            animate={reduce ? undefined : { y: [0, -8, 0] }}
-            transition={reduce ? undefined : { duration: 3.2 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }}
-            className="flex items-center gap-2 bg-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-paper"
+            animate={reduce ? undefined : { y: [0, -10, 0] }}
+            transition={reduce ? undefined : { duration: 3.6 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 }}
+            className="flex items-center gap-2.5 rounded-full border border-white/50 bg-white/75 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ink shadow-[0_8px_24px_-12px_rgba(13,26,36,0.4)] backdrop-blur-md"
           >
-            <span className="h-1.5 w-1.5 bg-steel-2" />{l.label}
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-steel to-steel-2 text-white shadow-sm">
+              <Icon size={11} />
+            </span>
+            {l.label}
           </motion.span>
         </motion.span>
-      ))}
+        )
+      })}
 
       <div className="relative mx-auto grid max-w-[1500px] items-center gap-10 px-5 pb-16 pt-10 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-16">
         <div className="relative z-10 order-2 lg:order-1">
@@ -194,9 +207,9 @@ export default function HeroSection() {
           <div className="img-corners relative bg-paper-2 p-2 shadow-[24px_24px_0_#d8d4c8]">
             <span className="corner-b" aria-hidden="true" />
             <div className="group relative overflow-hidden">
-              <SmartImg src="/images/pdf/hero-cover.webp" alt="Pavan Kumar Vinjamara BIM portfolio cover — 3D structural model render from his portfolio PDF" eager className="aspect-[4/5] w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
+              <SmartImg src="/images/pdf/hero-portrait.jpg" alt="Portrait photo of Pavan Kumar Vinjamara" eager className="aspect-[4/5] w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
               <span className="shine" aria-hidden="true" />
-              <span className="absolute left-3 top-3 bg-paper/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-graphite">My BIM work · Revit 3D model</span>
+              <span className="absolute left-3 top-3 bg-paper/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-graphite">Pavan Kumar · BIM Civil Engineer</span>
             </div>
             <div className="flex items-end justify-between px-2 pb-2 pt-3">
               <div>
@@ -217,8 +230,7 @@ export default function HeroSection() {
         </motion.div>
       </div>
 
-      {/* --- Floating civil engineering elements ---\n      Subtle structural truss and rebar drifting in the background\n    */\n    <div className="absolute inset-0 pointer-events-none overflow-hidden">\n      <div className="truss-float absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 opacity-30 animate-truss" />\n      <div className="rebar-float absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 opacity-20 animate-rebar" />\n      <div className="beam-float absolute bottom-10 right-10 w-14 h-14 opacity-30 animate-beam" />\n      <div className="detail-line absolute opacity-20 top-1/2 left-1/2 -translate-y-1/2 w-96 -translate-x-/2 animate-line" />\n      <div className="detail-line absolute opacity-20 bottom-10 right-10 w-96 animate-line" />\n    </div>
-
+      
       <div className="relative mx-auto flex max-w-[1500px] items-center justify-between px-5 pb-8 md:px-10">
         <a href="#about" className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-concrete transition hover:text-steel">
           Scroll <span className="animate-scrollcue inline-flex"><ArrowDown size={15} /></span>
@@ -238,6 +250,100 @@ export default function HeroSection() {
             </span>
           ))}
         </div>
+      </div>
+      {/* --- Floating civil engineering elements (refined) --- */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Refined Warren truss with gradient stroke */}
+        <svg className="truss-float left-[1%] top-[10%] h-28 w-64" viewBox="0 0 256 112" fill="none">
+          <defs>
+            <linearGradient id="trussGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#2f6483" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#7fb5d4" stopOpacity="0.4" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#trussGrad)" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M6 96 H250" />
+            <path d="M6 96 L40 20 H120 L152 96" />
+            <path d="M40 20 L92 96 M92 20 L120 96 M120 20 L170 96 M170 20 L224 96" />
+          </g>
+          <g fill="#2f6483">
+            <circle cx="40" cy="20" r="3" />
+            <circle cx="120" cy="20" r="3" />
+            <circle cx="6" cy="96" r="3" />
+            <circle cx="152" cy="96" r="3" />
+            <circle cx="250" cy="96" r="3" />
+            <circle cx="92" cy="96" r="2.5" fill="#7fb5d4" />
+            <circle cx="170" cy="96" r="2.5" fill="#7fb5d4" />
+          </g>
+        </svg>
+
+        {/* Refined rebar cage with gradient */}
+        <svg className="rebar-float right-[5%] top-[55%] h-24 w-24" viewBox="0 0 96 96" fill="none">
+          <defs>
+            <radialGradient id="rebarGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#7fb5d4" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#2f6483" stopOpacity="0.4" />
+            </radialGradient>
+          </defs>
+          <g stroke="url(#rebarGrad)" strokeWidth="1.8">
+            <circle cx="20" cy="20" r="10" />
+            <circle cx="48" cy="20" r="10" />
+            <circle cx="76" cy="20" r="10" />
+            <circle cx="20" cy="48" r="10" />
+            <circle cx="48" cy="48" r="10" />
+            <circle cx="76" cy="48" r="10" />
+            <circle cx="20" cy="76" r="10" />
+            <circle cx="48" cy="76" r="10" />
+            <circle cx="76" cy="76" r="10" />
+          </g>
+          <g stroke="#2f6483" strokeWidth="1" strokeDasharray="2 3" opacity="0.6">
+            <path d="M20 30 V38 M48 30 V38 M76 30 V38" />
+            <path d="M20 58 V66 M48 58 V66 M76 58 V66" />
+          </g>
+        </svg>
+
+        {/* Refined I-beam cross-section */}
+        <svg className="beam-float left-[36%] top-[75%] h-16 w-16" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#7fb5d4" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#2f6483" stopOpacity="0.5" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#beamGrad)" strokeWidth="2.5" strokeLinejoin="round">
+            <path d="M10 10 H54 M10 54 H54 M10 10 V54 M54 10 V54" />
+            <path d="M24 24 H40 V40 H24 Z" />
+            <path d="M10 32 H24 M40 32 H54" />
+          </g>
+        </svg>
+
+        {/* Coordinate axis (advanced) */}
+        <svg className="coord-float right-[14%] top-[20%] h-20 w-20" viewBox="0 0 80 80" fill="none">
+          <defs>
+            <linearGradient id="coordGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#2f6483" />
+              <stop offset="100%" stopColor="#7fb5d4" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#coordGrad)" strokeWidth="2" strokeLinecap="round">
+            <path d="M12 68 L12 12" />
+            <path d="M12 68 L68 68" />
+            <path d="M12 68 L52 28" />
+          </g>
+          <g fill="#2f6483">
+            <polygon points="12,8 9,16 15,16" />
+            <polygon points="72,68 64,65 64,71" />
+            <polygon points="56,24 48,26 50,32" />
+          </g>
+          <text x="6" y="10" fontSize="8" fill="#2f6483" fontFamily="monospace">Z</text>
+          <text x="70" y="72" fontSize="8" fill="#2f6483" fontFamily="monospace">X</text>
+          <text x="54" y="22" fontSize="8" fill="#2f6483" fontFamily="monospace">Y</text>
+        </svg>
+
+        <div className="detail-line left-[8%] top-[28%] h-px w-48 bg-gradient-to-r from-steel to-transparent" />
+        <div className="detail-line right-[10%] top-[22%] h-px w-36 bg-gradient-to-l from-steel-2 to-transparent" />
+        <div className="detail-line left-[40%] bottom-[18%] h-px w-28 bg-gradient-to-r from-steel-2 to-transparent" />
+        <div className="grid-flow" />
       </div>
     </section>
   )
