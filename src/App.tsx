@@ -1,27 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import { motion, useScroll, useSpring, useMotionValue, AnimatePresence } from 'framer-motion'
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import { useEffect as _ue, useState as _us } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { EngineeringCursor, FloatingEngineeringLayer } from './components/FloatingEngineeringLayer'
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 })
   return <motion.div aria-hidden="true" style={{ scaleX }} className="fixed inset-x-0 top-0 z-[90] h-[3px] origin-left bg-gradient-to-r from-steel via-steel-2 to-ink" />
-}
-
-function CursorGlow() {
-  const mx = useMotionValue(-400)
-  const my = useMotionValue(-400)
-  const x = useSpring(mx, { stiffness: 60, damping: 20, mass: 0.6 })
-  const y = useSpring(my, { stiffness: 60, damping: 20, mass: 0.6 })
-  _ue(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return
-    const move = (e: MouseEvent) => { mx.set(e.clientX - 260); my.set(e.clientY - 260) }
-    window.addEventListener('mousemove', move, { passive: true })
-    return () => window.removeEventListener('mousemove', move)
-  }, [mx, my])
-  return <motion.div aria-hidden="true" style={{ x, y }} className="pointer-events-none fixed left-0 top-0 z-[1] hidden h-[520px] w-[520px] rounded-full bg-steel/[0.07] blur-3xl lg:block" />
 }
 
 function BackToTop() {
@@ -99,7 +86,8 @@ export default function App() {
         Skip to content
       </a>
       <ScrollProgress />
-      <CursorGlow />
+      <FloatingEngineeringLayer />
+      <EngineeringCursor />
       <Header />
       <main>
         <HeroSection />
