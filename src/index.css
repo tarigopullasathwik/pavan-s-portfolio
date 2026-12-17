@@ -183,6 +183,108 @@ label { @apply font-mono text-[11px] uppercase tracking-[0.18em] text-concrete; 
   100% { background-position: -36px -36px; }
 }
 
+.engineering-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #2f6483;
+  opacity: 0.24;
+}
+.engineering-float {
+  position: absolute;
+  display: grid;
+  width: 5rem;
+  height: 5rem;
+  place-items: center;
+  color: #2f6483;
+}
+.engineering-float > svg:not(.engineering-bridge) { width: 2rem; height: 2rem; }
+.engineering-float--bridge { left: 3vw; top: 24vh; width: 11rem; height: 6rem; }
+.engineering-float--ruler { right: 6vw; top: 48vh; width: 4.5rem; height: 4.5rem; }
+.engineering-float--compass { left: 10vw; top: 75vh; width: 4.75rem; height: 4.75rem; }
+.engineering-float--helmet { right: 12vw; top: 17vh; width: 4.25rem; height: 4.25rem; }
+.engineering-bridge { width: 100%; padding: 0.8rem; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.engineering-bridge circle { fill: currentColor; stroke: none; }
+.engineering-float-label {
+  display: none;
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.4rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #8a8d90;
+}
+.engineering-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  display: none;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  pointer-events: none;
+  color: #2f6483;
+}
+.engineering-cursor-ring { position: absolute; inset: 2px; border: 1px solid currentColor; border-radius: 50%; opacity: 0.65; }
+.engineering-cursor-cross { position: absolute; left: 50%; top: 50%; background: currentColor; opacity: 0.72; transform: translate(-50%, -50%); }
+.engineering-cursor-cross--horizontal { width: 34px; height: 1px; }
+.engineering-cursor-cross--vertical { width: 1px; height: 34px; }
+.engineering-cursor-core { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: currentColor; transform: translate(-50%, -50%); }
+@media (pointer: fine) and (min-width: 768px) {
+  .engineering-cursor { display: block; }
+}
+@media (max-width: 767px) {
+  .engineering-layer { opacity: 0.6; }
+  .engineering-float--bridge { left: -3rem; top: 22vh; }
+  .engineering-float--ruler { right: -1rem; top: 62vh; }
+  .engineering-float--compass { left: -1rem; top: 82vh; }
+  .engineering-float--helmet { right: -1.5rem; top: 16vh; }
+}
+
+/* Blueprint atmosphere for every section after the hero */
+main > section:not(#home), footer {
+  position: relative;
+  isolation: isolate;
+}
+main > section:not(#home)::before, footer::before,
+main > section:not(#home)::after, footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+main > section:not(#home)::before, footer::before {
+  background-image:
+    linear-gradient(rgba(47,100,131,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47,100,131,.045) 1px, transparent 1px),
+    radial-gradient(circle, rgba(47,100,131,.18) 1px, transparent 1.5px);
+  background-size: 40px 40px, 40px 40px, 20px 20px;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  opacity: .75;
+}
+main > section:not(#home)::after, footer::after {
+  background-image:
+    radial-gradient(circle at 84% 24%, transparent 0 4.5rem, rgba(47,100,131,.12) calc(4.5rem + 1px) calc(4.5rem + 2px), transparent calc(4.5rem + 3px)),
+    radial-gradient(circle at 84% 24%, transparent 0 6.5rem, rgba(47,100,131,.08) calc(6.5rem + 1px) calc(6.5rem + 2px), transparent calc(6.5rem + 3px)),
+    linear-gradient(135deg, transparent 49.8%, rgba(47,100,131,.08) 50%, transparent 50.2%);
+  background-size: auto, auto, 100% 100%;
+  opacity: .55;
+  animation: section-schematic-breathe 12s ease-in-out infinite;
+}
+@keyframes section-schematic-breathe {
+  0%, 100% { opacity: .35; }
+  50% { opacity: .7; }
+}
+@media (max-width: 767px) {
+  main > section:not(#home)::before, footer::before { opacity: .55; }
+  main > section:not(#home)::after, footer::after { opacity: .35; }
+}
+
 /* Subtle sway for hero portrait */
 .portrait-sway {
   animation: sway 6s ease-in-out infinite;
